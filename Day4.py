@@ -4,6 +4,8 @@ with open("files/input_day4.txt", "r") as file:
 content = content.strip()
 arr = content.split('\n')
 
+combined_string = ''.join(arr)
+
 def calcMin(string):
     for period_len in range(1, len(string) + 1):
         colors = [None for _ in range(period_len)]
@@ -24,13 +26,14 @@ def calcMin(string):
             if not valid:
                 break
         if valid:
-            print(string, period_len)
+            # print(string, period_len)
             return period_len
 
 
 res = 0
 for string in arr:
-    print(string)
+    # print(string)
     res += calcMin(string)
 
 print(res)
+print(calcMin(combined_string))
